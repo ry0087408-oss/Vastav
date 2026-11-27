@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -52,7 +52,7 @@
       color: var(--text); border-radius: 12px; padding: 11px 13px; font-size: 14px; outline: none; font-family: inherit;
     }
     textarea { min-height: 105px; resize: vertical; }
-    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; touch-action: manipulation; }
     .btn-primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3)); color: #0b0d12; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
@@ -84,36 +84,36 @@
         <span>VASTAV</span>
       </div>
       <div class="lang-switch">
-        <button type="button" class="lang-btn active" id="btn-lang-en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" id="btn-lang-hi" onclick="setLang('hi')">हिन्दी</button>
+        <button type="button" class="lang-btn active" id="btn-lang-en">EN</button>
+        <button type="button" class="lang-btn" id="btn-lang-hi">हिन्दी</button>
       </div>
     </header>
 
     <section id="auth-view" class="auth-screen">
       <div class="auth-logo-wrap">
         <img alt="VASTAV" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23161920'/%3E%3Cpath d='M24 34c18 0 28 18 40 60-14-6-26-26-40-60z' fill='%23ff7b6b'/%3E%3Cpath d='M104 34c-18 0-28 18-40 60 14-6 26-26 40-60z' fill='%2322d3ee'/%3E%3C/svg%3E" />
-        <h2 data-i18n="authTitle">VASTAV में साइन इन करें</h2>
-        <p class="muted" data-i18n="authSub">यह लोकल डेमो मोड है (बिना backend के असली SMS OTP नहीं जाता)।</p>
+        <h2 data-i18n="authTitle">Sign in to VASTAV</h2>
+        <p class="muted" data-i18n="authSub">Your email or phone stays private and is never shown to other users.</p>
       </div>
       <div class="card" style="margin:0;">
-        <label data-i18n="nameLabel">पूरा नाम</label>
+        <label data-i18n="nameLabel">Full Name</label>
         <input id="auth-name" type="text" placeholder="Rishabh Yadav" />
-        <label data-i18n="usernameLabel">यूज़रनेम</label>
+        <label data-i18n="usernameLabel">Username</label>
         <input id="auth-username" type="text" placeholder="rishabh" />
-        <label data-i18n="contactLabel">ईमेल या फ़ोन (प्राइवेट)</label>
-        <input id="auth-contact" type="text" placeholder="name@example.com या +91..." />
-        <label data-i18n="accountModeLabel">अकाउंट विज़िबिलिटी</label>
+        <label data-i18n="contactLabel">Email or Phone (Private)</label>
+        <input id="auth-contact" type="text" placeholder="name@example.com or +91..." />
+        <label data-i18n="accountModeLabel">Account Visibility</label>
         <select id="auth-visibility">
-          <option value="public" data-i18n="publicOpt">पब्लिक</option>
-          <option value="private" data-i18n="privateOpt">प्राइवेट</option>
+          <option value="public" data-i18n="publicOpt">Public</option>
+          <option value="private" data-i18n="privateOpt">Private</option>
         </select>
         <div id="otp-row" class="hidden">
-          <label data-i18n="otpLabel">डेमो OTP कोड</label>
+          <label data-i18n="otpLabel">Verification Code (OTP)</label>
           <input id="auth-otp" type="text" value="123456" />
         </div>
-        <button type="button" class="btn btn-primary" id="btn-send-otp" onclick="handleSendOtp()" data-i18n="sendOtp">डेमो OTP जनरेट करें</button>
-        <button type="button" class="btn btn-primary hidden" id="btn-verify-otp" onclick="handleVerifyOtp()" data-i18n="verifyEnter">वेरिफ़ाई और अंदर जाएं</button>
-        <button type="button" class="btn btn-secondary" onclick="quickDemoLogin()" data-i18n="quickEnter">बिना OTP के सीधे डेमो खोलें</button>
+        <button type="button" class="btn btn-primary" id="btn-send-otp" data-i18n="sendOtp">Send OTP</button>
+        <button type="button" class="btn btn-primary hidden" id="btn-verify-otp" data-i18n="verifyEnter">Verify & Enter</button>
+        <button type="button" class="btn btn-secondary" id="btn-quick-enter" data-i18n="quickEnter">Enter Demo Directly</button>
       </div>
     </section>
 
@@ -121,22 +121,22 @@
       <section id="tab-feed" class="tab-panel"></section>
       <section id="tab-explore" class="tab-panel hidden">
         <div class="card">
-          <label style="margin-top:0;" data-i18n="searchPlaceholderLabel">यूज़रनेम या लोग खोजें</label>
-          <input id="explore-search" type="text" oninput="renderExplore()" placeholder="@username या नाम..." />
+          <label style="margin-top:0;" data-i18n="searchPlaceholderLabel">Search usernames or people</label>
+          <input id="explore-search" type="text" placeholder="@username or name..." />
           <div id="user-search-results" style="margin-top:12px;"></div>
         </div>
         <div id="explore-grid" class="explore-grid"></div>
       </section>
       <section id="tab-create" class="tab-panel hidden">
         <div class="card">
-          <h3 style="margin-bottom:8px;" data-i18n="createTitle">पोस्ट या स्टोरी शेयर करें</h3>
-          <label data-i18n="titleLabel">शीर्षक</label>
-          <input id="post-title" type="text" placeholder="शीर्षक..." />
-          <label data-i18n="bodyLabel">कहानी या लेख</label>
-          <textarea id="post-body" placeholder="यहाँ लिखें..."></textarea>
-          <label data-i18n="imageUrlLabel">फ़ोटो लिंक (वैकल्पिक)</label>
+          <h3 style="margin-bottom:8px;" data-i18n="createTitle">Share a Post or Story</h3>
+          <label data-i18n="titleLabel">Title / Headline</label>
+          <input id="post-title" type="text" placeholder="Headline..." />
+          <label data-i18n="bodyLabel">Story or Article</label>
+          <textarea id="post-body" placeholder="Write your story or article..."></textarea>
+          <label data-i18n="imageUrlLabel">Photo URL (Optional)</label>
           <input id="post-image" type="text" placeholder="https://..." />
-          <button type="button" class="btn btn-primary" onclick="createPost()" data-i18n="publishBtn">प्रकाशित करें</button>
+          <button type="button" class="btn btn-primary" id="btn-publish" data-i18n="publishBtn">Publish</button>
         </div>
       </section>
       <section id="tab-profile" class="tab-panel hidden"></section>
@@ -144,10 +144,10 @@
 
     <nav id="bottom-nav" class="bottom-nav hidden">
       <div class="bottom-nav-inner">
-        <button type="button" class="nav-btn active" data-tab="feed" onclick="switchTab('feed')" data-i18n="navFeed">फ़ीड</button>
-        <button type="button" class="nav-btn" data-tab="explore" onclick="switchTab('explore')" data-i18n="navExplore">एक्सप्लोर</button>
-        <button type="button" class="nav-btn" data-tab="create" onclick="switchTab('create')" data-i18n="navCreate">बनाएं</button>
-        <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="navProfile">प्रोफ़ाइल</button>
+        <button type="button" class="nav-btn active" data-tab="feed" data-i18n="navFeed">Feed</button>
+        <button type="button" class="nav-btn" data-tab="explore" data-i18n="navExplore">Explore</button>
+        <button type="button" class="nav-btn" data-tab="create" data-i18n="navCreate">Create</button>
+        <button type="button" class="nav-btn" data-tab="profile" data-i18n="navProfile">Profile</button>
       </div>
     </nav>
   </div>
@@ -156,29 +156,12 @@
 
   <script>
     const I18N = {
-      hi: {
-        authTitle: "VASTAV में साइन इन करें",
-        authSub: "यह लोकल डेमो मोड है (बिना backend के असली SMS OTP नहीं जाता)।",
-        nameLabel: "पूरा नाम", usernameLabel: "यूज़रनेम", contactLabel: "ईमेल या फ़ोन (प्राइवेट)",
-        accountModeLabel: "अकाउंट विज़िबिलिटी", publicOpt: "पब्लिक", privateOpt: "प्राइवेट",
-        otpLabel: "डेमो OTP कोड", sendOtp: "डेमो OTP जनरेट करें", verifyEnter: "वेरिफ़ाई और अंदर जाएं",
-        quickEnter: "बिना OTP के सीधे डेमो खोलें",
-        navFeed: "फ़ीड", navExplore: "एक्सप्लोर", navCreate: "बनाएं", navProfile: "प्रोफ़ाइल",
-        searchPlaceholderLabel: "यूज़रनेम या लोग खोजें", createTitle: "पोस्ट या स्टोरी शेयर करें",
-        titleLabel: "शीर्षक", bodyLabel: "कहानी या लेख", imageUrlLabel: "फ़ोटो लिंक (वैकल्पिक)",
-        publishBtn: "प्रकाशित करें", save: "सेव करें", saved: "सेव किया गया",
-        block: "ब्लॉक करें", unblock: "अनलॉक करें", follow: "फ़ॉलो करें",
-        following: "फ़ॉलोइंग", requested: "रिक्वेस्ट भेजी गई",
-        mySavedTitle: "सेव्ड (सिर्फ़ आपके लिए प्राइवेट)", blockedTitle: "ब्लॉक किए गए अकाउंट",
-        visibilityLabel: "अकाउंट मोड", signOut: "साइन आउट",
-        privateContactNote: "संपर्क जानकारी अन्य यूज़र्स से छिपी है"
-      },
       en: {
         authTitle: "Sign in to VASTAV",
-        authSub: "Local demo mode (real SMS OTP requires a backend service).",
+        authSub: "Your email or phone stays private and is never shown to other users.",
         nameLabel: "Full Name", usernameLabel: "Username", contactLabel: "Email or Phone (Private)",
         accountModeLabel: "Account Visibility", publicOpt: "Public", privateOpt: "Private",
-        otpLabel: "Demo OTP Code", sendOtp: "Generate Demo OTP", verifyEnter: "Verify & Enter",
+        otpLabel: "Verification Code (OTP)", sendOtp: "Send OTP", verifyEnter: "Verify & Enter",
         quickEnter: "Enter Demo Directly",
         navFeed: "Feed", navExplore: "Explore", navCreate: "Create", navProfile: "Profile",
         searchPlaceholderLabel: "Search usernames or people", createTitle: "Share a Post or Story",
@@ -189,12 +172,29 @@
         mySavedTitle: "Saved (Private to You)", blockedTitle: "Blocked Accounts",
         visibilityLabel: "Account Mode", signOut: "Sign Out",
         privateContactNote: "Contact info hidden from other users"
+      },
+      hi: {
+        authTitle: "VASTAV में साइन इन करें",
+        authSub: "आपका ईमेल या फ़ोन पूरी तरह प्राइवेट रहता है और किसी दूसरे यूज़र को नहीं दिखता।",
+        nameLabel: "पूरा नाम", usernameLabel: "यूज़रनेम", contactLabel: "ईमेल या फ़ोन (प्राइवेट)",
+        accountModeLabel: "अकाउंट विज़िबिलिटी", publicOpt: "पब्लिक", privateOpt: "प्राइवेट",
+        otpLabel: "वेरिफ़िकेशन कोड (OTP)", sendOtp: "OTP भेजें", verifyEnter: "वेरिफ़ाई और आगे बढ़ें",
+        quickEnter: "बिना OTP के सीधे डेमो खोलें",
+        navFeed: "फ़ीड", navExplore: "एक्सप्लोर", navCreate: "बनाएं", navProfile: "प्रोफ़ाइल",
+        searchPlaceholderLabel: "यूज़रनेम या लोग खोजें", createTitle: "पोस्ट या स्टोरी शेयर करें",
+        titleLabel: "शीर्षक", bodyLabel: "कहानी या लेख", imageUrlLabel: "फ़ोटो लिंक (वैकल्पिक)",
+        publishBtn: "प्रकाशित करें", save: "सेव करें", saved: "सेव किया गया",
+        block: "ब्लॉक करें", unblock: "अनलॉक करें", follow: "फ़ॉलो करें",
+        following: "फ़ॉलोइंग", requested: "रिक्वेस्ट भेजी गई",
+        mySavedTitle: "सेव्ड (सिर्फ़ आपके लिए प्राइवेट)", blockedTitle: "ब्लॉक किए गए अकाउंट",
+        visibilityLabel: "अकाउंट मोड", signOut: "साइन आउट",
+        privateContactNote: "संपर्क जानकारी अन्य यूज़र्स से छिपी है"
       }
     };
 
-    const STORAGE_KEY = "vastav_pwa_state_v2";
+    const STORAGE_KEY = "vastav_pwa_state_v3";
     const defaultState = {
-      lang: "hi",
+      lang: "en",
       currentUser: null,
       users: [
         { id: "u_aarav", name: "Aarav Sharma", username: "aarav.sharma", visibility: "public" },
@@ -215,7 +215,9 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : JSON.parse(JSON.stringify(defaultState));
+        const parsed = raw ? Object.assign({}, defaultState, JSON.parse(raw)) : JSON.parse(JSON.stringify(defaultState));
+        parsed.lang = "en";
+        return parsed;
       } catch (e) {
         return JSON.parse(JSON.stringify(defaultState));
       }
@@ -225,13 +227,14 @@
     }
     function showToast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
     }
     function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.hi[key] || key;
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
     }
     function setLang(lang) {
       state.lang = lang;
@@ -251,10 +254,10 @@
       document.getElementById("btn-send-otp").classList.add("hidden");
       document.getElementById("btn-verify-otp").classList.remove("hidden");
       document.getElementById("auth-otp").value = "123456";
-      showToast("डेमो OTP: 123456");
+      showToast("Demo OTP: 123456");
     }
     function completeLogin(nameInput, usernameInput, visibility) {
-      const name = (nameInput || "Rishabh").trim();
+      const name = (nameInput || "Rishabh Yadav").trim();
       const username = ((usernameInput || "rishabh").trim().replace(/^@+/, "").toLowerCase()) || "rishabh";
       let existing = state.users.find((u) => u.username === username);
       if (!existing) {
@@ -281,7 +284,7 @@
     }
     function quickDemoLogin() {
       completeLogin(
-        document.getElementById("auth-name").value || "Rishabh",
+        document.getElementById("auth-name").value || "Rishabh Yadav",
         document.getElementById("auth-username").value || "rishabh",
         document.getElementById("auth-visibility").value || "public"
       );
@@ -341,7 +344,7 @@
       const title = document.getElementById("post-title").value.trim();
       const body = document.getElementById("post-body").value.trim();
       const image = document.getElementById("post-image").value.trim();
-      if (!title && !body) return showToast("कुछ लिखें");
+      if (!title && !body) return showToast("Write a title or story");
       state.posts.unshift({ id: "p_" + Date.now(), authorId: state.currentUser, title: title || "Untitled", body, image, createdAt: "Just now" });
       document.getElementById("post-title").value = "";
       document.getElementById("post-body").value = "";
@@ -349,4 +352,6 @@
       saveState();
       switchTab("feed");
     }
-    fu
+    function renderFeed() {
+      const saved = state.savedByUser[state.currentUser] || [];
+    
