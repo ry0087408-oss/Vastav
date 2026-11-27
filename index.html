@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -33,7 +33,7 @@
       position: sticky; top: 0; z-index: 30;
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(11, 13, 18, 0.9);
+      background: rgba(11, 13, 18, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -43,16 +43,16 @@
     .lang-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
     .lang-btn.active { background: var(--surface-2); color: var(--text); }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 14px 16px; }
-    .auth-screen { padding: 28px 18px 40px; max-width: 440px; margin: 0 auto; }
-    .auth-logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; text-align: center; }
-    .auth-logo-wrap img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    .auth-screen { padding: 24px 18px 40px; max-width: 440px; margin: 0 auto; }
+    .auth-logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px; text-align: center; }
+    .auth-logo-wrap img { width: 68px; height: 68px; border-radius: 18px; object-fit: cover; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; margin-top: 12px; }
     input, textarea, select {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); border-radius: 12px; padding: 11px 13px; font-size: 14px; outline: none; font-family: inherit;
     }
-    textarea { min-height: 110px; resize: vertical; }
-    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px; }
+    textarea { min-height: 105px; resize: vertical; }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; }
     .btn-primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3)); color: #0b0d12; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
@@ -65,9 +65,9 @@
     .post-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .explore-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 16px; }
     .explore-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; }
-    .explore-tile img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .explore-tile img { width: 100%; height: 125px; object-fit: cover; display: block; }
     .explore-tile-body { padding: 10px; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(11, 13, 18, 0.92); backdrop-filter: blur(14px); border-top: 1px solid var(--border); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(11, 13, 18, 0.94); backdrop-filter: blur(14px); border-top: 1px solid var(--border); }
     .bottom-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
     .nav-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; padding: 6px 4px; border-radius: 10px; cursor: pointer; }
     .nav-btn.active { color: var(--text); background: var(--surface); }
@@ -92,27 +92,28 @@
     <section id="auth-view" class="auth-screen">
       <div class="auth-logo-wrap">
         <img alt="VASTAV" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23161920'/%3E%3Cpath d='M24 34c18 0 28 18 40 60-14-6-26-26-40-60z' fill='%23ff7b6b'/%3E%3Cpath d='M104 34c-18 0-28 18-40 60 14-6 26-26 40-60z' fill='%2322d3ee'/%3E%3C/svg%3E" />
-        <h2 data-i18n="authTitle">Sign in to VASTAV</h2>
-        <p class="muted" data-i18n="authSub">Your email or phone stays private and is never shown to other users.</p>
+        <h2 data-i18n="authTitle">VASTAV में साइन इन करें</h2>
+        <p class="muted" data-i18n="authSub">यह लोकल डेमो मोड है (बिना backend के असली SMS OTP नहीं जाता)।</p>
       </div>
       <div class="card" style="margin:0;">
-        <label data-i18n="nameLabel">Full Name</label>
-        <input id="auth-name" type="text" placeholder="e.g. Rishabh Yadav" />
-        <label data-i18n="usernameLabel">Username</label>
-        <input id="auth-username" type="text" placeholder="e.g. rishabh" />
-        <label data-i18n="contactLabel">Email or Phone (Private)</label>
-        <input id="auth-contact" type="text" placeholder="name@example.com or +91..." />
-        <label data-i18n="accountModeLabel">Account Visibility</label>
+        <label data-i18n="nameLabel">पूरा नाम</label>
+        <input id="auth-name" type="text" placeholder="Rishabh Yadav" />
+        <label data-i18n="usernameLabel">यूज़रनेम</label>
+        <input id="auth-username" type="text" placeholder="rishabh" />
+        <label data-i18n="contactLabel">ईमेल या फ़ोन (प्राइवेट)</label>
+        <input id="auth-contact" type="text" placeholder="name@example.com या +91..." />
+        <label data-i18n="accountModeLabel">अकाउंट विज़िबिलिटी</label>
         <select id="auth-visibility">
-          <option value="public" data-i18n="publicOpt">Public</option>
-          <option value="private" data-i18n="privateOpt">Private</option>
+          <option value="public" data-i18n="publicOpt">पब्लिक</option>
+          <option value="private" data-i18n="privateOpt">प्राइवेट</option>
         </select>
         <div id="otp-row" class="hidden">
-          <label data-i18n="otpLabel">Verification Code (OTP)</label>
-          <input id="auth-otp" type="text" placeholder="123456" />
+          <label data-i18n="otpLabel">डेमो OTP कोड</label>
+          <input id="auth-otp" type="text" value="123456" />
         </div>
-        <button type="button" class="btn btn-primary" id="btn-send-otp" onclick="handleSendOtp()" data-i18n="sendOtp">Send OTP</button>
-        <button type="button" class="btn btn-primary hidden" id="btn-verify-otp" onclick="handleVerifyOtp()" data-i18n="verifyEnter">Verify & Continue</button>
+        <button type="button" class="btn btn-primary" id="btn-send-otp" onclick="handleSendOtp()" data-i18n="sendOtp">डेमो OTP जनरेट करें</button>
+        <button type="button" class="btn btn-primary hidden" id="btn-verify-otp" onclick="handleVerifyOtp()" data-i18n="verifyEnter">वेरिफ़ाई और अंदर जाएं</button>
+        <button type="button" class="btn btn-secondary" onclick="quickDemoLogin()" data-i18n="quickEnter">बिना OTP के सीधे डेमो खोलें</button>
       </div>
     </section>
 
@@ -120,22 +121,22 @@
       <section id="tab-feed" class="tab-panel"></section>
       <section id="tab-explore" class="tab-panel hidden">
         <div class="card">
-          <label style="margin-top:0;" data-i18n="searchPlaceholderLabel">Search usernames or people</label>
-          <input id="explore-search" type="text" oninput="renderExplore()" placeholder="@username or name..." />
+          <label style="margin-top:0;" data-i18n="searchPlaceholderLabel">यूज़रनेम या लोग खोजें</label>
+          <input id="explore-search" type="text" oninput="renderExplore()" placeholder="@username या नाम..." />
           <div id="user-search-results" style="margin-top:12px;"></div>
         </div>
         <div id="explore-grid" class="explore-grid"></div>
       </section>
       <section id="tab-create" class="tab-panel hidden">
         <div class="card">
-          <h3 style="margin-bottom:8px;" data-i18n="createTitle">Share a Post or Story</h3>
-          <label data-i18n="titleLabel">Title / Headline</label>
-          <input id="post-title" type="text" placeholder="Headline..." />
-          <label data-i18n="bodyLabel">Story or Article</label>
-          <textarea id="post-body" placeholder="Write your story or article..."></textarea>
-          <label data-i18n="imageUrlLabel">Photo URL (Optional)</label>
+          <h3 style="margin-bottom:8px;" data-i18n="createTitle">पोस्ट या स्टोरी शेयर करें</h3>
+          <label data-i18n="titleLabel">शीर्षक</label>
+          <input id="post-title" type="text" placeholder="शीर्षक..." />
+          <label data-i18n="bodyLabel">कहानी या लेख</label>
+          <textarea id="post-body" placeholder="यहाँ लिखें..."></textarea>
+          <label data-i18n="imageUrlLabel">फ़ोटो लिंक (वैकल्पिक)</label>
           <input id="post-image" type="text" placeholder="https://..." />
-          <button type="button" class="btn btn-primary" onclick="createPost()" data-i18n="publishBtn">Publish</button>
+          <button type="button" class="btn btn-primary" onclick="createPost()" data-i18n="publishBtn">प्रकाशित करें</button>
         </div>
       </section>
       <section id="tab-profile" class="tab-panel hidden"></section>
@@ -143,10 +144,10 @@
 
     <nav id="bottom-nav" class="bottom-nav hidden">
       <div class="bottom-nav-inner">
-        <button type="button" class="nav-btn active" data-tab="feed" onclick="switchTab('feed')" data-i18n="navFeed">Feed</button>
-        <button type="button" class="nav-btn" data-tab="explore" onclick="switchTab('explore')" data-i18n="navExplore">Explore</button>
-        <button type="button" class="nav-btn" data-tab="create" onclick="switchTab('create')" data-i18n="navCreate">Create</button>
-        <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="navProfile">Profile</button>
+        <button type="button" class="nav-btn active" data-tab="feed" onclick="switchTab('feed')" data-i18n="navFeed">फ़ीड</button>
+        <button type="button" class="nav-btn" data-tab="explore" onclick="switchTab('explore')" data-i18n="navExplore">एक्सप्लोर</button>
+        <button type="button" class="nav-btn" data-tab="create" onclick="switchTab('create')" data-i18n="navCreate">बनाएं</button>
+        <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="navProfile">प्रोफ़ाइल</button>
       </div>
     </nav>
   </div>
@@ -155,41 +156,45 @@
 
   <script>
     const I18N = {
-      en: {
-        authTitle: "Sign in to VASTAV",
-        authSub: "Your email or phone stays private and is never shown to other users.",
-        nameLabel: "Full Name", usernameLabel: "Username", contactLabel: "Email or Phone (Private)",
-        accountModeLabel: "Account Visibility", publicOpt: "Public", privateOpt: "Private",
-        otpLabel: "Verification Code (OTP)", sendOtp: "Send OTP", verifyEnter: "Verify & Continue",
-        navFeed: "Feed", navExplore: "Explore", navCreate: "Create", navProfile: "Profile",
-        searchPlaceholderLabel: "Search usernames or people", createTitle: "Share a Post or Story",
-        titleLabel: "Title / Headline", bodyLabel: "Story or Article", imageUrlLabel: "Photo URL (Optional)",
-        publishBtn: "Publish", save: "Save", saved: "Saved", block: "Block", unblock: "Unblock",
-        follow: "Follow", following: "Following", requested: "Requested",
-        mySavedTitle: "Saved (Private to You)", blockedTitle: "Blocked Accounts",
-        visibilityLabel: "Account Mode", signOut: "Sign Out",
-        privateContactNote: "Contact info hidden from other users"
-      },
       hi: {
         authTitle: "VASTAV में साइन इन करें",
-        authSub: "आपका ईमेल या फ़ोन पूरी तरह प्राइवेट रहता है और किसी दूसरे यूज़र को नहीं दिखता।",
+        authSub: "यह लोकल डेमो मोड है (बिना backend के असली SMS OTP नहीं जाता)।",
         nameLabel: "पूरा नाम", usernameLabel: "यूज़रनेम", contactLabel: "ईमेल या फ़ोन (प्राइवेट)",
         accountModeLabel: "अकाउंट विज़िबिलिटी", publicOpt: "पब्लिक", privateOpt: "प्राइवेट",
-        otpLabel: "वेरिफ़िकेशन कोड (OTP)", sendOtp: "OTP भेजें", verifyEnter: "वेरिफ़ाई और आगे बढ़ें",
+        otpLabel: "डेमो OTP कोड", sendOtp: "डेमो OTP जनरेट करें", verifyEnter: "वेरिफ़ाई और अंदर जाएं",
+        quickEnter: "बिना OTP के सीधे डेमो खोलें",
         navFeed: "फ़ीड", navExplore: "एक्सप्लोर", navCreate: "बनाएं", navProfile: "प्रोफ़ाइल",
         searchPlaceholderLabel: "यूज़रनेम या लोग खोजें", createTitle: "पोस्ट या स्टोरी शेयर करें",
         titleLabel: "शीर्षक", bodyLabel: "कहानी या लेख", imageUrlLabel: "फ़ोटो लिंक (वैकल्पिक)",
-        publishBtn: "प्रकाशित करें", save: "सेव करें", saved: "सेव किया गया", block: "ब्लॉक करें", unblock: "अनलॉक करें",
-        follow: "फ़ॉलो करें", following: "फ़ॉलोइंग", requested: "रिक्वेस्ट भेजी गई",
+        publishBtn: "प्रकाशित करें", save: "सेव करें", saved: "सेव किया गया",
+        block: "ब्लॉक करें", unblock: "अनलॉक करें", follow: "फ़ॉलो करें",
+        following: "फ़ॉलोइंग", requested: "रिक्वेस्ट भेजी गई",
         mySavedTitle: "सेव्ड (सिर्फ़ आपके लिए प्राइवेट)", blockedTitle: "ब्लॉक किए गए अकाउंट",
         visibilityLabel: "अकाउंट मोड", signOut: "साइन आउट",
         privateContactNote: "संपर्क जानकारी अन्य यूज़र्स से छिपी है"
+      },
+      en: {
+        authTitle: "Sign in to VASTAV",
+        authSub: "Local demo mode (real SMS OTP requires a backend service).",
+        nameLabel: "Full Name", usernameLabel: "Username", contactLabel: "Email or Phone (Private)",
+        accountModeLabel: "Account Visibility", publicOpt: "Public", privateOpt: "Private",
+        otpLabel: "Demo OTP Code", sendOtp: "Generate Demo OTP", verifyEnter: "Verify & Enter",
+        quickEnter: "Enter Demo Directly",
+        navFeed: "Feed", navExplore: "Explore", navCreate: "Create", navProfile: "Profile",
+        searchPlaceholderLabel: "Search usernames or people", createTitle: "Share a Post or Story",
+        titleLabel: "Title / Headline", bodyLabel: "Story or Article", imageUrlLabel: "Photo URL (Optional)",
+        publishBtn: "Publish", save: "Save", saved: "Saved",
+        block: "Block", unblock: "Unblock", follow: "Follow",
+        following: "Following", requested: "Requested",
+        mySavedTitle: "Saved (Private to You)", blockedTitle: "Blocked Accounts",
+        visibilityLabel: "Account Mode", signOut: "Sign Out",
+        privateContactNote: "Contact info hidden from other users"
       }
     };
 
-    const STORAGE_KEY = "vastav_pwa_state_v1";
+    const STORAGE_KEY = "vastav_pwa_state_v2";
     const defaultState = {
-      lang: "en",
+      lang: "hi",
       currentUser: null,
       users: [
         { id: "u_aarav", name: "Aarav Sharma", username: "aarav.sharma", visibility: "public" },
@@ -215,16 +220,22 @@
         return JSON.parse(JSON.stringify(defaultState));
       }
     }
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg; el.classList.remove("hidden");
+      el.textContent = msg;
+      el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
     }
-    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.hi[key] || key;
+    }
     function setLang(lang) {
-      state.lang = lang; saveState();
+      state.lang = lang;
+      saveState();
       document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
       document.getElementById("btn-lang-hi").classList.toggle("active", lang === "hi");
       applyTranslations();
@@ -236,32 +247,50 @@
       });
     }
     function handleSendOtp() {
-      const name = document.getElementById("auth-name").value.trim();
-      const username = document.getElementById("auth-username").value.trim().replace(/^@+/, "").toLowerCase();
-      const contact = document.getElementById("auth-contact").value.trim();
-      if (!name || !username || !contact) return showToast("Fill all fields");
       document.getElementById("otp-row").classList.remove("hidden");
       document.getElementById("btn-send-otp").classList.add("hidden");
       document.getElementById("btn-verify-otp").classList.remove("hidden");
       document.getElementById("auth-otp").value = "123456";
-      showToast("OTP: 123456");
+      showToast("डेमो OTP: 123456");
     }
-    function handleVerifyOtp() {
-      const name = document.getElementById("auth-name").value.trim();
-      const username = document.getElementById("auth-username").value.trim().replace(/^@+/, "").toLowerCase();
-      const visibility = document.getElementById("auth-visibility").value;
+    function completeLogin(nameInput, usernameInput, visibility) {
+      const name = (nameInput || "Rishabh").trim();
+      const username = ((usernameInput || "rishabh").trim().replace(/^@+/, "").toLowerCase()) || "rishabh";
       let existing = state.users.find((u) => u.username === username);
       if (!existing) {
-        existing = { id: "u_" + username, name, username, visibility };
+        existing = { id: "u_" + username, name, username, visibility: visibility || "public" };
         state.users.push(existing);
-      } else { existing.name = name; existing.visibility = visibility; }
+      } else {
+        existing.name = name;
+        existing.visibility = visibility || existing.visibility;
+      }
       state.currentUser = existing.id;
       if (!state.savedByUser[existing.id]) state.savedByUser[existing.id] = [];
       if (!state.blockedByUser[existing.id]) state.blockedByUser[existing.id] = [];
       if (!state.followingByUser[existing.id]) state.followingByUser[existing.id] = {};
-      saveState(); syncAuthUI(); renderAll();
+      saveState();
+      syncAuthUI();
+      renderAll();
     }
-    function signOut() { state.currentUser = null; saveState(); syncAuthUI(); }
+    function handleVerifyOtp() {
+      completeLogin(
+        document.getElementById("auth-name").value,
+        document.getElementById("auth-username").value,
+        document.getElementById("auth-visibility").value
+      );
+    }
+    function quickDemoLogin() {
+      completeLogin(
+        document.getElementById("auth-name").value || "Rishabh",
+        document.getElementById("auth-username").value || "rishabh",
+        document.getElementById("auth-visibility").value || "public"
+      );
+    }
+    function signOut() {
+      state.currentUser = null;
+      saveState();
+      syncAuthUI();
+    }
     function syncAuthUI() {
       const loggedIn = Boolean(state.currentUser);
       document.getElementById("auth-view").classList.toggle("hidden", loggedIn);
@@ -276,19 +305,25 @@
       if (tabName === "explore") renderExplore();
       if (tabName === "profile") renderProfile();
     }
-    function getUserById(id) { return state.users.find((u) => u.id === id) || { id, name: "Member", username: "member", visibility: "public" }; }
-    function isBlocked(targetId) { return (state.blockedByUser[state.currentUser] || []).includes(targetId); }
+    function getUserById(id) {
+      return state.users.find((u) => u.id === id) || { id, name: "Member", username: "member", visibility: "public" };
+    }
+    function isBlocked(targetId) {
+      return (state.blockedByUser[state.currentUser] || []).includes(targetId);
+    }
     function toggleBlock(targetId) {
       const me = state.currentUser;
       const list = state.blockedByUser[me] || [];
       state.blockedByUser[me] = list.includes(targetId) ? list.filter((id) => id !== targetId) : [...list, targetId];
-      saveState(); renderAll();
+      saveState();
+      renderAll();
     }
     function toggleSave(postId) {
       const me = state.currentUser;
       const list = state.savedByUser[me] || [];
       state.savedByUser[me] = list.includes(postId) ? list.filter((id) => id !== postId) : [...list, postId];
-      saveState(); renderAll();
+      saveState();
+      renderAll();
     }
     function cycleFollow(targetId) {
       const me = state.currentUser;
@@ -296,21 +331,22 @@
       const target = getUserById(targetId);
       if (!state.followingByUser[me][targetId]) {
         state.followingByUser[me][targetId] = target.visibility === "private" ? "requested" : "following";
-      } else { delete state.followingByUser[me][targetId]; }
-      saveState(); renderExplore();
+      } else {
+        delete state.followingByUser[me][targetId];
+      }
+      saveState();
+      renderExplore();
     }
     function createPost() {
       const title = document.getElementById("post-title").value.trim();
       const body = document.getElementById("post-body").value.trim();
       const image = document.getElementById("post-image").value.trim();
-      if (!title && !body) return showToast("Write something");
+      if (!title && !body) return showToast("कुछ लिखें");
       state.posts.unshift({ id: "p_" + Date.now(), authorId: state.currentUser, title: title || "Untitled", body, image, createdAt: "Just now" });
-      document.getElementById("post-title").value = ""; document.getElementById("post-body").value = ""; document.getElementById("post-image").value = "";
-      saveState(); switchTab("feed");
+      document.getElementById("post-title").value = "";
+      document.getElementById("post-body").value = "";
+      document.getElementById("post-image").value = "";
+      saveState();
+      switchTab("feed");
     }
-    function renderFeed() {
-      const saved = state.savedByUser[state.currentUser] || [];
-      document.getElementById("tab-feed").innerHTML = state.posts.filter((p) => !isBlocked(p.authorId)).map((post) => {
-        const author = getUserById(post.authorId);
-        const isSaved = saved.includes(post.id);
-        return `<article class="card"><div class="row"><div class="user-meta"><div class="avatar">${author.name.slice(0,1).toUpperCase()}</div><div><div style="font-weig
+    fu
