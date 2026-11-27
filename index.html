@@ -2,356 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0f14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VASTAV</title>
   <style>
-    :root {
-      --bg: #0b0d12;
-      --surface: #131720;
-      --surface-2: #1a202c;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent-1: #ff7b6b;
-      --accent-2: #7c6cff;
-      --accent-3: #22d3ee;
-      --danger: #ef4444;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
-      padding-bottom: 84px;
-      line-height: 1.5;
-    }
-    .app-shell { max-width: 540px; margin: 0 auto; min-height: 100dvh; }
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(11, 13, 18, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.08em; font-size: 16px; }
-    .brand-icon { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border); object-fit: cover; }
-    .lang-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
-    .lang-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
-    .lang-btn.active { background: var(--surface-2); color: var(--text); }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 14px 16px; }
-    .auth-screen { padding: 24px 18px 40px; max-width: 440px; margin: 0 auto; }
-    .auth-logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px; text-align: center; }
-    .auth-logo-wrap img { width: 68px; height: 68px; border-radius: 18px; object-fit: cover; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; margin-top: 12px; }
-    input, textarea, select {
-      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 12px; padding: 11px 13px; font-size: 14px; outline: none; font-family: inherit;
-    }
-    textarea { min-height: 105px; resize: vertical; }
-    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; touch-action: manipulation; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3)); color: #0b0d12; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .btn-sm { width: auto; margin-top: 0; padding: 7px 12px; font-size: 12px; border-radius: 10px; }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .user-meta { display: flex; align-items: center; gap: 10px; }
-    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 14px; border: 1px solid var(--border); flex-shrink: 0; }
-    .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
-    .post-media { width: 100%; border-radius: 12px; margin-top: 12px; max-height: 360px; object-fit: cover; border: 1px solid var(--border); }
-    .post-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .explore-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 16px; }
-    .explore-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; }
-    .explore-tile img { width: 100%; height: 125px; object-fit: cover; display: block; }
-    .explore-tile-body { padding: 10px; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(11, 13, 18, 0.94); backdrop-filter: blur(14px); border-top: 1px solid var(--border); }
-    .bottom-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
-    .nav-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; padding: 6px 4px; border-radius: 10px; cursor: pointer; }
-    .nav-btn.active { color: var(--text); background: var(--surface); }
-    .muted { color: var(--muted); font-size: 13px; }
-    .hidden { display: none !important; }
-    .toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 9px 16px; border-radius: 999px; font-size: 13px; z-index: 60; }
+    body { font-family: sans-serif; background: #0b0d12; color: #f3f5f8; margin: 0; padding: 20px; }
+    .box { max-width: 480px; margin: 0 auto; background: #131720; padding: 18px; border-radius: 14px; border: 1px solid #262d3d; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    button { padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; }
+    .primary { width: 100%; background: #7c6cff; color: #fff; margin-top: 12px; }
+    input { width: 100%; padding: 10px; margin-top: 8px; border-radius: 10px; border: 1px solid #2b3344; background: #1a202c; color: #fff; box-sizing: border-box; }
+    .hidden { display: none; }
+    .post { background: #1a202c; padding: 12px; border-radius: 10px; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <img class="brand-icon" alt="VASTAV" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23161920'/%3E%3Cpath d='M24 34c18 0 28 18 40 60-14-6-26-26-40-60z' fill='%23ff7b6b'/%3E%3Cpath d='M104 34c-18 0-28 18-40 60 14-6 26-26 40-60z' fill='%2322d3ee'/%3E%3C/svg%3E" />
-        <span>VASTAV</span>
+  <div class="box">
+    <div class="top">
+      <strong>VASTAV</strong>
+      <div>
+        <button id="enBtn" type="button">EN</button>
+        <button id="hiBtn" type="button">हिन्दी</button>
       </div>
-      <div class="lang-switch">
-        <button type="button" class="lang-btn active" id="btn-lang-en">EN</button>
-        <button type="button" class="lang-btn" id="btn-lang-hi">हिन्दी</button>
-      </div>
-    </header>
+    </div>
 
-    <section id="auth-view" class="auth-screen">
-      <div class="auth-logo-wrap">
-        <img alt="VASTAV" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23161920'/%3E%3Cpath d='M24 34c18 0 28 18 40 60-14-6-26-26-40-60z' fill='%23ff7b6b'/%3E%3Cpath d='M104 34c-18 0-28 18-40 60 14-6 26-26 40-60z' fill='%2322d3ee'/%3E%3C/svg%3E" />
-        <h2 data-i18n="authTitle">Sign in to VASTAV</h2>
-        <p class="muted" data-i18n="authSub">Your email or phone stays private and is never shown to other users.</p>
-      </div>
-      <div class="card" style="margin:0;">
-        <label data-i18n="nameLabel">Full Name</label>
-        <input id="auth-name" type="text" placeholder="Rishabh Yadav" />
-        <label data-i18n="usernameLabel">Username</label>
-        <input id="auth-username" type="text" placeholder="rishabh" />
-        <label data-i18n="contactLabel">Email or Phone (Private)</label>
-        <input id="auth-contact" type="text" placeholder="name@example.com or +91..." />
-        <label data-i18n="accountModeLabel">Account Visibility</label>
-        <select id="auth-visibility">
-          <option value="public" data-i18n="publicOpt">Public</option>
-          <option value="private" data-i18n="privateOpt">Private</option>
-        </select>
-        <div id="otp-row" class="hidden">
-          <label data-i18n="otpLabel">Verification Code (OTP)</label>
-          <input id="auth-otp" type="text" value="123456" />
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-send-otp" data-i18n="sendOtp">Send OTP</button>
-        <button type="button" class="btn btn-primary hidden" id="btn-verify-otp" data-i18n="verifyEnter">Verify & Enter</button>
-        <button type="button" class="btn btn-secondary" id="btn-quick-enter" data-i18n="quickEnter">Enter Demo Directly</button>
-      </div>
-    </section>
+    <div id="loginBox">
+      <h2 id="titleText">Sign in to VASTAV</h2>
+      <input id="nameInp" type="text" placeholder="Your Name" />
+      <button id="goBtn" class="primary" type="button">Continue</button>
+    </div>
 
-    <main id="main-app" class="hidden">
-      <section id="tab-feed" class="tab-panel"></section>
-      <section id="tab-explore" class="tab-panel hidden">
-        <div class="card">
-          <label style="margin-top:0;" data-i18n="searchPlaceholderLabel">Search usernames or people</label>
-          <input id="explore-search" type="text" placeholder="@username or name..." />
-          <div id="user-search-results" style="margin-top:12px;"></div>
-        </div>
-        <div id="explore-grid" class="explore-grid"></div>
-      </section>
-      <section id="tab-create" class="tab-panel hidden">
-        <div class="card">
-          <h3 style="margin-bottom:8px;" data-i18n="createTitle">Share a Post or Story</h3>
-          <label data-i18n="titleLabel">Title / Headline</label>
-          <input id="post-title" type="text" placeholder="Headline..." />
-          <label data-i18n="bodyLabel">Story or Article</label>
-          <textarea id="post-body" placeholder="Write your story or article..."></textarea>
-          <label data-i18n="imageUrlLabel">Photo URL (Optional)</label>
-          <input id="post-image" type="text" placeholder="https://..." />
-          <button type="button" class="btn btn-primary" id="btn-publish" data-i18n="publishBtn">Publish</button>
-        </div>
-      </section>
-      <section id="tab-profile" class="tab-panel hidden"></section>
-    </main>
-
-    <nav id="bottom-nav" class="bottom-nav hidden">
-      <div class="bottom-nav-inner">
-        <button type="button" class="nav-btn active" data-tab="feed" data-i18n="navFeed">Feed</button>
-        <button type="button" class="nav-btn" data-tab="explore" data-i18n="navExplore">Explore</button>
-        <button type="button" class="nav-btn" data-tab="create" data-i18n="navCreate">Create</button>
-        <button type="button" class="nav-btn" data-tab="profile" data-i18n="navProfile">Profile</button>
-      </div>
-    </nav>
+    <div id="appBox" class="hidden">
+      <h3 id="feedTitle">Feed</h3>
+      <input id="postInp" type="text" placeholder="Write a post..." />
+      <button id="addBtn" class="primary" type="button">Post</button>
+      <div id="postsList"></div>
+    </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
-
   <script>
-    const I18N = {
-      en: {
-        authTitle: "Sign in to VASTAV",
-        authSub: "Your email or phone stays private and is never shown to other users.",
-        nameLabel: "Full Name", usernameLabel: "Username", contactLabel: "Email or Phone (Private)",
-        accountModeLabel: "Account Visibility", publicOpt: "Public", privateOpt: "Private",
-        otpLabel: "Verification Code (OTP)", sendOtp: "Send OTP", verifyEnter: "Verify & Enter",
-        quickEnter: "Enter Demo Directly",
-        navFeed: "Feed", navExplore: "Explore", navCreate: "Create", navProfile: "Profile",
-        searchPlaceholderLabel: "Search usernames or people", createTitle: "Share a Post or Story",
-        titleLabel: "Title / Headline", bodyLabel: "Story or Article", imageUrlLabel: "Photo URL (Optional)",
-        publishBtn: "Publish", save: "Save", saved: "Saved",
-        block: "Block", unblock: "Unblock", follow: "Follow",
-        following: "Following", requested: "Requested",
-        mySavedTitle: "Saved (Private to You)", blockedTitle: "Blocked Accounts",
-        visibilityLabel: "Account Mode", signOut: "Sign Out",
-        privateContactNote: "Contact info hidden from other users"
-      },
-      hi: {
-        authTitle: "VASTAV में साइन इन करें",
-        authSub: "आपका ईमेल या फ़ोन पूरी तरह प्राइवेट रहता है और किसी दूसरे यूज़र को नहीं दिखता।",
-        nameLabel: "पूरा नाम", usernameLabel: "यूज़रनेम", contactLabel: "ईमेल या फ़ोन (प्राइवेट)",
-        accountModeLabel: "अकाउंट विज़िबिलिटी", publicOpt: "पब्लिक", privateOpt: "प्राइवेट",
-        otpLabel: "वेरिफ़िकेशन कोड (OTP)", sendOtp: "OTP भेजें", verifyEnter: "वेरिफ़ाई और आगे बढ़ें",
-        quickEnter: "बिना OTP के सीधे डेमो खोलें",
-        navFeed: "फ़ीड", navExplore: "एक्सप्लोर", navCreate: "बनाएं", navProfile: "प्रोफ़ाइल",
-        searchPlaceholderLabel: "यूज़रनेम या लोग खोजें", createTitle: "पोस्ट या स्टोरी शेयर करें",
-        titleLabel: "शीर्षक", bodyLabel: "कहानी या लेख", imageUrlLabel: "फ़ोटो लिंक (वैकल्पिक)",
-        publishBtn: "प्रकाशित करें", save: "सेव करें", saved: "सेव किया गया",
-        block: "ब्लॉक करें", unblock: "अनलॉक करें", follow: "फ़ॉलो करें",
-        following: "फ़ॉलोइंग", requested: "रिक्वेस्ट भेजी गई",
-        mySavedTitle: "सेव्ड (सिर्फ़ आपके लिए प्राइवेट)", blockedTitle: "ब्लॉक किए गए अकाउंट",
-        visibilityLabel: "अकाउंट मोड", signOut: "साइन आउट",
-        privateContactNote: "संपर्क जानकारी अन्य यूज़र्स से छिपी है"
+    var lang = "en";
+    var titleEl = document.getElementById("titleText");
+    var feedEl = document.getElementById("feedTitle");
+    var goBtn = document.getElementById("goBtn");
+    var addBtn = document.getElementById("addBtn");
+
+    function applyLang() {
+      if (lang === "hi") {
+        titleEl.textContent = "VASTAV में साइन इन करें";
+        feedEl.textContent = "फ़ीड";
+        goBtn.textContent = "आगे बढ़ें";
+        addBtn.textContent = "पोस्ट करें";
+      } else {
+        titleEl.textContent = "Sign in to VASTAV";
+        feedEl.textContent = "Feed";
+        goBtn.textContent = "Continue";
+        addBtn.textContent = "Post";
       }
+    }
+
+    document.getElementById("enBtn").onclick = function () { lang = "en"; applyLang(); };
+    document.getElementById("hiBtn").onclick = function () { lang = "hi"; applyLang(); };
+
+    goBtn.onclick = function () {
+      document.getElementById("loginBox").className = "hidden";
+      document.getElementById("appBox").className = "";
     };
 
-    const STORAGE_KEY = "vastav_pwa_state_v3";
-    const defaultState = {
-      lang: "en",
-      currentUser: null,
-      users: [
-        { id: "u_aarav", name: "Aarav Sharma", username: "aarav.sharma", visibility: "public" },
-        { id: "u_meera", name: "Meera Nair", username: "meera.nair", visibility: "private" },
-        { id: "u_kabir", name: "Kabir Verma", username: "kabir.v", visibility: "public" }
-      ],
-      posts: [
-        { id: "p1", authorId: "u_aarav", title: "Early Morning on the Rooftop", body: "Before traffic starts, the air feels still and unhurried.", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80", createdAt: "2h ago" },
-        { id: "p2", authorId: "u_kabir", title: "Why Slow Reading Stays With You", body: "When you read a full piece without rushing, ideas settle naturally.", image: "", createdAt: "5h ago" },
-        { id: "p3", authorId: "u_meera", title: "Evening Light After Rain", body: "A quiet walk after the clouds cleared.", image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80", createdAt: "1d ago" }
-      ],
-      savedByUser: {},
-      blockedByUser: {},
-      followingByUser: {}
+    addBtn.onclick = function () {
+      var inp = document.getElementById("postInp");
+      var val = (inp.value || "").trim();
+      if (!val) return;
+      var div = document.createElement("div");
+      div.className = "post";
+      div.textContent = val;
+      document.getElementById("postsList").prepend(div);
+      inp.value = "";
     };
+  </script>
+</body>
+</html>
 
-    let state = loadState();
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? Object.assign({}, defaultState, JSON.parse(raw)) : JSON.parse(JSON.stringify(defaultState));
-        parsed.lang = "en";
-        return parsed;
-      } catch (e) {
-        return JSON.parse(JSON.stringify(defaultState));
-      }
-    }
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
-    }
-    function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
-    }
-    function setLang(lang) {
-      state.lang = lang;
-      saveState();
-      document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
-      document.getElementById("btn-lang-hi").classList.toggle("active", lang === "hi");
-      applyTranslations();
-      if (state.currentUser) renderAll();
-    }
-    function applyTranslations() {
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        el.textContent = t(el.getAttribute("data-i18n"));
-      });
-    }
-    function handleSendOtp() {
-      document.getElementById("otp-row").classList.remove("hidden");
-      document.getElementById("btn-send-otp").classList.add("hidden");
-      document.getElementById("btn-verify-otp").classList.remove("hidden");
-      document.getElementById("auth-otp").value = "123456";
-      showToast("Demo OTP: 123456");
-    }
-    function completeLogin(nameInput, usernameInput, visibility) {
-      const name = (nameInput || "Rishabh Yadav").trim();
-      const username = ((usernameInput || "rishabh").trim().replace(/^@+/, "").toLowerCase()) || "rishabh";
-      let existing = state.users.find((u) => u.username === username);
-      if (!existing) {
-        existing = { id: "u_" + username, name, username, visibility: visibility || "public" };
-        state.users.push(existing);
-      } else {
-        existing.name = name;
-        existing.visibility = visibility || existing.visibility;
-      }
-      state.currentUser = existing.id;
-      if (!state.savedByUser[existing.id]) state.savedByUser[existing.id] = [];
-      if (!state.blockedByUser[existing.id]) state.blockedByUser[existing.id] = [];
-      if (!state.followingByUser[existing.id]) state.followingByUser[existing.id] = {};
-      saveState();
-      syncAuthUI();
-      renderAll();
-    }
-    function handleVerifyOtp() {
-      completeLogin(
-        document.getElementById("auth-name").value,
-        document.getElementById("auth-username").value,
-        document.getElementById("auth-visibility").value
-      );
-    }
-    function quickDemoLogin() {
-      completeLogin(
-        document.getElementById("auth-name").value || "Rishabh Yadav",
-        document.getElementById("auth-username").value || "rishabh",
-        document.getElementById("auth-visibility").value || "public"
-      );
-    }
-    function signOut() {
-      state.currentUser = null;
-      saveState();
-      syncAuthUI();
-    }
-    function syncAuthUI() {
-      const loggedIn = Boolean(state.currentUser);
-      document.getElementById("auth-view").classList.toggle("hidden", loggedIn);
-      document.getElementById("main-app").classList.toggle("hidden", !loggedIn);
-      document.getElementById("bottom-nav").classList.toggle("hidden", !loggedIn);
-    }
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
-      document.getElementById("tab-" + tabName).classList.remove("hidden");
-      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName));
-      if (tabName === "feed") renderFeed();
-      if (tabName === "explore") renderExplore();
-      if (tabName === "profile") renderProfile();
-    }
-    function getUserById(id) {
-      return state.users.find((u) => u.id === id) || { id, name: "Member", username: "member", visibility: "public" };
-    }
-    function isBlocked(targetId) {
-      return (state.blockedByUser[state.currentUser] || []).includes(targetId);
-    }
-    function toggleBlock(targetId) {
-      const me = state.currentUser;
-      const list = state.blockedByUser[me] || [];
-      state.blockedByUser[me] = list.includes(targetId) ? list.filter((id) => id !== targetId) : [...list, targetId];
-      saveState();
-      renderAll();
-    }
-    function toggleSave(postId) {
-      const me = state.currentUser;
-      const list = state.savedByUser[me] || [];
-      state.savedByUser[me] = list.includes(postId) ? list.filter((id) => id !== postId) : [...list, postId];
-      saveState();
-      renderAll();
-    }
-    function cycleFollow(targetId) {
-      const me = state.currentUser;
-      if (!state.followingByUser[me]) state.followingByUser[me] = {};
-      const target = getUserById(targetId);
-      if (!state.followingByUser[me][targetId]) {
-        state.followingByUser[me][targetId] = target.visibility === "private" ? "requested" : "following";
-      } else {
-        delete state.followingByUser[me][targetId];
-      }
-      saveState();
-      renderExplore();
-    }
-    function createPost() {
-      const title = document.getElementById("post-title").value.trim();
-      const body = document.getElementById("post-body").value.trim();
-      const image = document.getElementById("post-image").value.trim();
-      if (!title && !body) return showToast("Write a title or story");
-      state.posts.unshift({ id: "p_" + Date.now(), authorId: state.currentUser, title: title || "Untitled", body, image, createdAt: "Just now" });
-      document.getElementById("post-title").value = "";
-      document.getElementById("post-body").value = "";
-      document.getElementById("post-image").value = "";
-      saveState();
-      switchTab("feed");
-    }
-    function renderFeed() {
-      const saved = state.savedByUser[state.currentUser] || [];
     
